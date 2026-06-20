@@ -8,21 +8,37 @@ interface PreviewBarProps {
   aiPanelOpen?: boolean;
   projectTitle: string;
   beatCount: number;
+  syncStatus?: 'idle' | 'saving' | 'saved';
 }
 
 export function PreviewBar({
   onToggleAi,
   aiPanelOpen = false,
   projectTitle,
-  beatCount
+  beatCount,
+  syncStatus = 'idle'
 }: PreviewBarProps) {
+  const syncStatusText =
+    syncStatus === 'saving'
+      ? 'Saving to cloud...'
+      : syncStatus === 'saved'
+        ? 'Saved to cloud'
+        : 'Auto-save enabled';
+
+  const syncStatusColor =
+    syncStatus === 'saving'
+      ? 'text-amber-400'
+      : syncStatus === 'saved'
+        ? 'text-green-400'
+        : 'text-muted-foreground';
+
   return (
     <footer className="sticky bottom-0 border-t border-slate-800/60 bg-slate-900 px-6 py-4 z-20">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <div className="text-sm">
             <p className="font-medium text-foreground">{projectTitle}</p>
-            <p className="text-xs text-muted-foreground">{beatCount} beats • Auto-saved</p>
+            <p className={`text-xs ${syncStatusColor}`}>{beatCount} beats • {syncStatusText}</p>
           </div>
         </div>
 
